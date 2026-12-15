@@ -1,0 +1,30 @@
+:root{--brown:#5b3a29;--brown-dark:#3f2619;--cream:#faf3e6;--cream-dark:#efe3cc;--ink:#2b1d14;--link:#7a3b12}
+*{box-sizing:border-box}
+html{font-size:100%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.5rem 1rem}
+.skip:focus{left:0;z-index:10}
+.site-header{background:var(--brown);color:var(--cream)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-top:.75rem;padding-bottom:.75rem}
+.brand{font-weight:700;font-size:1.35rem;color:var(--cream);text-decoration:none}
+.site-header nav a{color:var(--cream);margin-right:1rem;display:inline-block;padding:.35rem 0}
+.site-header nav a[aria-current="page"]{font-weight:700;text-decoration:none;border-bottom:2px solid var(--cream)}
+main{padding-top:1.5rem;padding-bottom:2rem}
+h1{font-size:1.9rem;line-height:1.25;color:var(--brown-dark);margin:.5rem 0}
+h2{font-size:1.35rem;color:var(--brown-dark);margin:2rem 0 .5rem;border-bottom:1px solid var(--cream-dark);padding-bottom:.25rem}
+h3{font-size:1.1rem;margin:1.25rem 0 .25rem}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.meta{color:#5a4637}
+.card{background:#fff;border:1px solid var(--cream-dark);border-radius:.75rem;padding:1rem 1.25rem;margin:1rem 0}
+ul,ol{padding-left:1.4rem}
+li{margin:.25rem 0}
+table{width:100%;border-collapse:collapse;margin:1rem 0;background:#fff}
+th,td{border:1px solid var(--cream-dark);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--cream-dark)}
+.table-wrap{overflow-x:auto}
+.site-footer{background:var(--brown-dark);color:var(--cream);padding:1rem 0;font-size:.95rem}
+.site-footer p{margin:.2rem 0}
+.site-footer a{color:var(--cream)}
+@media (min-width:40rem){h1{font-size:2.3rem}}
