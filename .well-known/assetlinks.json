@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.equitrack.android",
+      "sha256_cert_fingerprints": [
+        "09:25:FB:9B:E6:C7:5E:57:98:B5:73:20:3D:EC:B3:DF:AF:BB:D8:D0:7C:8F:1F:68:78:E4:A3:0F:ED:36:36:05"
+      ]
+    }
+  }
+]

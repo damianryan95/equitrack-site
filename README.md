@@ -1,6 +1,6 @@
 # EquiTrack site
 
-Static privacy policy and account deletion pages for the EquiTrack Android app (`com.equitrack.app`), hosted with GitHub Pages.
+Static privacy policy and account deletion pages for the EquiTrack Android app (`app.equitrack.android`), hosted with GitHub Pages.
 
 - `index.html`: landing page
 - `privacy.html`: privacy policy

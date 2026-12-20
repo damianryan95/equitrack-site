@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>You're invited to EquiTrack</title>
+<meta name="description" content="Open your EquiTrack invite in the app, or get the app from Google Play.">
+<link rel="stylesheet" href="style.css">
+<style>
+.btn{display:inline-block;background:var(--brown);color:var(--cream);text-decoration:none;font-weight:700;padding:.8rem 1.4rem;border-radius:.6rem;margin:.4rem .6rem .4rem 0;min-height:3rem}
+.btn.secondary{background:#fff;color:var(--brown);border:2px solid var(--brown)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html">EquiTrack</a>
+<nav aria-label="Main"><a href="privacy.html">Privacy policy</a> <a href="delete-account.html">Delete account</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<h1>You're invited to EquiTrack</h1>
+<p id="status" role="status">Opening EquiTrack…</p>
+<p>
+<a class="btn" id="open-app" href="#">Open in EquiTrack</a>
+<a class="btn secondary" id="play" href="https://play.google.com/apps/internaltest/4701623749428383783" rel="noopener">Get EquiTrack on Google Play</a>
+</p>
+<div class="card">
+<p>If EquiTrack doesn't open, install it from Google Play, then open this invite link again.</p>
+<p>EquiTrack is in testing, so Google Play only lets invited testers install it.</p>
+</div>
+<p>Questions? Email <a href="mailto:equitrackadmin@gmail.com">equitrackadmin@gmail.com</a>.</p>
+</main>
+<footer class="site-footer"><div class="wrap"><p>EquiTrack · United Kingdom · <a href="mailto:equitrackadmin@gmail.com">equitrackadmin@gmail.com</a></p></div></footer>
+<script>
+(function () {
+  // The query string is passed on unchanged and never sent anywhere else.
+  var qs = window.location.search || "";
+  var here = window.location.origin + window.location.pathname + qs;
+  // Opens the app if it handles https://myequitrack.app/invite; otherwise Chrome loads the
+  // fallback, which is this page marked #tried so it does not try again (no reload loop).
+  var intent = "intent://myequitrack.app/invite" + qs +
+    "#Intent;scheme=https;package=app.equitrack.android;" +
+    "S.browser_fallback_url=" + encodeURIComponent(here + "#tried") + ";end";
+  var open = document.getElementById("open-app");
+  open.href = intent;
+  var status = document.getElementById("status");
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var tried = window.location.hash === "#tried";
+  try { tried = tried || sessionStorage.getItem("et-invite-tried") === qs; } catch (e) {}
+  if (!isAndroid) {
+    status.textContent = "EquiTrack is an Android app. Open this link on your Android phone.";
+    open.style.display = "none";
+  } else if (tried) {
+    status.textContent = "If EquiTrack didn't open, use the buttons below.";
+  } else {
+    try { sessionStorage.setItem("et-invite-tried", qs); } catch (e) {}
+    setTimeout(function () { window.location.href = intent; }, 300);
+    setTimeout(function () { status.textContent = "If EquiTrack didn't open, use the buttons below."; }, 2500);
+  }
+})();
+</script>
+</body>
+</html>
