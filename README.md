@@ -1,12 +1,17 @@
 # EquiTrack site
 
-Static user guide, privacy policy and account deletion pages for the EquiTrack Android app (`app.equitrack.android`), hosted with GitHub Pages.
+Static product homepage, user guide, privacy policy and account deletion pages for the EquiTrack Android app (`app.equitrack.android`), hosted with GitHub Pages at [myequitrack.app](https://myequitrack.app).
 
-- `index.html`: landing page
+- `index.html`: product homepage and closed-testing signup
 - `guide/`: user guide (`/guide` and `/guide/`)
 - `privacy.html`: privacy policy
 - `privacy-child.html`: short version for younger users
 - `delete-account.html`: account deletion request page (Google Play)
-- `style.css`: styles. No scripts, cookies or tracking.
+- `invite.html`: Android invite landing page
+- `assets/`: app icon and Play Store screenshots
+- `style.css`: styles
+- `site.js`: copy-email helper on the homepage
+
+No build step. Serve the folder as static files.
 
 Contact: equitrackadmin@gmail.com
