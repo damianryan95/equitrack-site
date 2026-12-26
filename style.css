@@ -16,6 +16,8 @@ h1{font-size:1.9rem;line-height:1.25;color:var(--brown-dark);margin:.5rem 0}
 h2{font-size:1.35rem;color:var(--brown-dark);margin:2rem 0 .5rem;border-bottom:1px solid var(--cream-dark);padding-bottom:.25rem}
 h3{font-size:1.1rem;margin:1.25rem 0 .25rem}
 a{color:var(--link)}
+img,picture{max-width:100%}
+picture{display:block}
 a:focus-visible,button:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
 .meta{color:#5a4637}
 .card{background:#fff;border:1px solid var(--cream-dark);border-radius:.75rem;padding:1rem 1.25rem;margin:1rem 0}
@@ -96,9 +98,10 @@ html:has(body.home){scroll-padding-top:9.5rem}
 .hero-actions,.join-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.1rem 0 .6rem}
 .hero-note,.email-fallback,.copy-status{color:#5a4637}
 .copy-status{min-height:1.4rem;margin:.2rem 0}
+.hero-grid,.hero-copy,.hero-phones,.phone,.gallery,.gallery figure,.card-grid,.info-card{min-width:0;max-width:100%}
 .hero-phones{display:flex;justify-content:center;align-items:flex-end;gap:.7rem}
 .phone{margin:0;width:min(100%,17.5rem)}
-.phone img,.gallery img{display:block;width:100%;height:auto;border-radius:1.15rem;box-shadow:0 12px 28px rgba(63,38,25,.18);background:#fff}
+.phone img,.gallery img{display:block;width:100%;max-width:100%;height:auto;border-radius:1.15rem;box-shadow:0 12px 28px rgba(63,38,25,.18);background:#fff}
 .phone-side{display:none}
 .section{padding:2.2rem 0}
 .section-alt{background:#fff}
@@ -111,7 +114,7 @@ html:has(body.home){scroll-padding-top:9.5rem}
 .info-card{background:#fff;border:1px solid var(--cream-dark);border-radius:.9rem;padding:1.05rem 1.15rem}
 .section-alt .info-card{background:var(--cream)}
 .info-card p{margin:.35rem 0}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.2rem}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
 .gallery figure{margin:0}
 .gallery figcaption{margin-top:.55rem;font-size:.92rem;color:#5a4637}
 .steps{list-style:none;padding:0;margin:1.3rem 0 0;display:grid;gap:1rem}
@@ -130,7 +133,7 @@ html:has(body.home){scroll-padding-top:5.5rem}
 .home h2{font-size:2rem}
 .card-grid.two{grid-template-columns:1fr 1fr}
 .card-grid.four{grid-template-columns:1fr 1fr}
-.gallery{grid-template-columns:repeat(4,1fr)}
+.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (min-width:64rem){
 .hero{padding:2.4rem 0 2.8rem}
@@ -143,5 +146,5 @@ html:has(body.home){scroll-padding-top:5.5rem}
 .home .site-header .wrap{padding-top:.55rem;padding-bottom:.55rem}
 .home .site-header nav a{margin-right:.7rem;padding:.2rem 0}
 .home .hero-actions .btn,.home .join-actions .btn{width:100%}
-.gallery{grid-template-columns:1fr 1fr;gap:.75rem}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
 }
