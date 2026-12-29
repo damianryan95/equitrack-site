@@ -164,7 +164,7 @@
 <a href="#overview">Overview</a>
 </li>
 <li>
-<a href="#stables-tenants-and-rent">Stables, tenants and rent</a>
+<a href="#stables-liveries-and-rent">Stables, liveries and rent</a>
 </li>
 <li>
 <a href="#arena">Arena</a>
@@ -327,7 +327,8 @@
 <strong>Transfer ownership</strong> (owners only). This hands the yard to another active member. It can't be undone.</li>
 </ul>
 <p>If the yard has no owner yet, a banner asks you to invite one. While you're setting a yard up as a livery, the rent tile shows <strong>Locked: For the owner or manager</strong>.</p>
-<h2 id="stables-tenants-and-rent">Stables, tenants and rent</h2>
+<span id="stables-tenants-and-rent" aria-hidden="true"></span>
+<h2 id="stables-liveries-and-rent">Stables, liveries and rent</h2>
 <h3 id="add-a-stable">Add a stable</h3>
 <p>On <strong>Stables</strong>, tap <strong>+</strong> (or <strong>Add stable</strong> on an empty yard).</p>
 <ul>
@@ -341,8 +342,8 @@
 </ul>
 <p>Tap <strong>Add Stable</strong>. A new stable starts as available.</p>
 <h3 id="read-the-stables-grid">Read the stables grid</h3>
-<p>Owners and managers see a bar across the top showing <strong>Let x / y</strong> and <strong>Monthly income</strong>. Use the filter chips <strong>All</strong>, <strong>Overdue</strong>, <strong>Due soon</strong> and <strong>Empty</strong> to narrow the grid.</p>
-<p>Each card shows the stable, the tenant (or <strong>Empty</strong>) and a status:</p>
+<p>Owners and managers see <strong>Stables let</strong>, <strong>Expected rent / month</strong> (what the rents add up to, paid or not) and <strong>Received this month</strong>. A yard with no stables sees <strong>Liveries</strong> instead of stables. Use the filter chips <strong>All</strong>, <strong>Overdue</strong>, <strong>Due soon</strong> and <strong>Empty</strong> to narrow the grid.</p>
+<p>Each card shows the stable, the livery (or <strong>Empty</strong>) and a status:</p>
 <ul>
 <li>"£X overdue N days"</li>
 <li>"Due Fri 13": unpaid and due within a week</li>
@@ -356,55 +357,63 @@
 <strong>Maintenance</strong>
 </li>
 </ul>
-<h3 id="assign-a-tenant-and-set-rent">Assign a tenant and set rent</h3>
-<p>Tap a stable to open it. When it has no tenant, tap <strong>Assign tenant</strong> and fill in:</p>
+<h3 id="add-a-livery-and-set-rent">Add a livery and set rent</h3>
+<p>Tap a stable to open it. When it's empty, tap <strong>Add livery</strong> and fill in:</p>
 <ul>
 <li>
-<strong>Tenant Name</strong> (required)</li>
+<strong>Livery's name</strong> (required)</li>
 <li>
-<strong>Email</strong>
-</li>
+<strong>EquiTrack account</strong>: the yard member this is, if they have one</li>
 <li>
-<strong>Phone</strong>
+<strong>Email</strong> and <strong>Phone</strong>
 </li>
 <li>
 <strong>Stable / Box</strong>
 </li>
 <li>
-<strong>Rent Amount</strong> (required)</li>
+<strong>Rent amount</strong> (required) and <strong>Frequency</strong>: Weekly, Monthly, Quarterly or Annual</li>
 <li>
-<strong>Frequency</strong>: Weekly, Monthly, Quarterly or Annual</li>
+<strong>Start date</strong> (required)</li>
 <li>
-<strong>Start Date</strong> (required)</li>
+<strong>Add the first rent charge</strong>: on to begin with. Rent is charged in advance, from the start date. For someone already at your yard, it starts from the period they're in now. Lower the amount if they're only there for part of the period.</li>
 <li>
-<strong>Deposit Amount</strong>, with a <strong>Deposit paid</strong> switch</li>
+<strong>Deposit</strong>, with a <strong>Deposit paid</strong> switch</li>
 <li>
-<strong>Notes</strong>
-</li>
+<strong>Notes</strong>: only the yard sees these</li>
 </ul>
-<p>Tap <strong>Add Tenant</strong>.</p>
-<blockquote class="note">
-<p>A tenant here is a rent record: a name and rent terms. It isn't linked to an EquiTrack account. To give a livery the app (arena booking, hay), invite them as a member. See <a href="yard-members.html">Members and invites</a>.</p>
-</blockquote>
-<h3 id="record-payments">Record payments</h3>
+<p>Tap <strong>Add livery</strong>. Use <strong>Edit</strong> on the livery's card to change any of this later. A new rent only affects charges you add from then on.</p>
+<h3 id="link-a-livery-to-their-account">Link a livery to their account</h3>
+<p>Linking lets a livery see their own rent, and puts all their hay in one place.</p>
+<ol>
+<li>Invite them as a member first. See <a href="yard-members.html">Members and invites</a>.</li>
+<li>Open their stable and tap <strong>Edit</strong> on the livery's card.</li>
+<li>Under <strong>EquiTrack account</strong>, choose them and tap <strong>Save</strong>.</li>
+</ol>
+<p>They see their rent, charges and deposit under <strong>My rent</strong>. They don't see your notes.</p>
+<h3 id="charge-rent-and-record-payments">Charge rent and record payments</h3>
 <p>On a stable's page:</p>
 <ul>
 <li>
-<strong>Record payment</strong> marks the oldest unpaid payment as paid.</li>
+<strong>Add next 3 charges</strong> adds the next three rent charges. The dates show under the button. Rent due on the 31st falls on the last day of shorter months.</li>
 <li>
-<strong>Add</strong> (under Payments) creates a payment, with a <strong>Due date</strong> and an <strong>Amount</strong>.</li>
-<li>
-<strong>Generate next 3 payments</strong> fills in the next three rent dates.</li>
-<li>
-<strong>Mark paid</strong> settles a single row.</li>
+<strong>Add</strong> (under Rent charges) creates a single charge.</li>
+<li>Tap a charge to <strong>Record payment</strong>. The amount starts at everything left to pay; type less for a part payment, and the rest stays owed.</li>
+<li>Inside a charge you can also delete a payment made by mistake, change the amount or date, or <strong>Waive</strong> it.</li>
 </ul>
-<p>A pending payment past its due date shows as <strong>Overdue</strong> automatically. You can also log a payment from <strong>Log for the yard → Rent payment</strong>.</p>
-<p>On the same page:</p>
-<ul>
-<li>Use <strong>Edit</strong> to rename or change the stable.</li>
-<li>Use <strong>End tenancy</strong> when a tenant leaves.</li>
-<li>Use <strong>Delete stable</strong> to remove the stable. You can't undo this.</li>
-</ul>
+<p>If a livery's first period was never charged, the page says so. Tap <strong>Charge</strong>, or <strong>Not needed</strong>.</p>
+<p>A charge past its due date shows as <strong>Overdue</strong> automatically.</p>
+<h3 id="see-who-owes-rent">See who owes rent</h3>
+<p>
+<strong>Rent owed</strong>, below the stables, lists everyone behind with rent, including people who have left. It splits what's overdue into up to 30 days, 31 to 60 days and over 60 days. Tap a name to see their charges. <strong>Download</strong> gives you a spreadsheet file (CSV) of every charge.</p>
+<h3 id="when-a-livery-leaves">When a livery leaves</h3>
+<ol>
+<li>On their stable's page, tap <strong>End livery</strong>.</li>
+<li>Enter the <strong>Leaving date</strong>.</li>
+<li>If you hold a deposit, enter how much you're returning.</li>
+<li>Tap <strong>End livery</strong>.</li>
+</ol>
+<p>Rent due after that date is waived. Rent from before it stays under <strong>Rent owed</strong>. The stable is free again.</p>
+<p>To rename or change a stable, tap <strong>Edit</strong> at the top. <strong>Delete stable</strong> removes it. You can't undo this.</p>
 <h2 id="arena">Arena</h2>
 <p>See <a href="arena.html">Arena bookings</a>.</p>
 <h2 id="supplies">Supplies</h2>
