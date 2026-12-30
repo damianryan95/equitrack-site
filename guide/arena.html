@@ -22,6 +22,12 @@
 </header>
 <div class="guide-shell wrap">
 <aside class="guide-sidebar">
+<form class="guide-search" role="search">
+<label for="guide-search-q">Search the guide</label>
+<input id="guide-search-q" type="search" name="q" maxlength="80" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search pages and sections" aria-autocomplete="list" aria-controls="guide-search-results" aria-expanded="false">
+<p id="guide-search-status" class="guide-search-status" role="status" aria-live="polite"></p>
+<ul id="guide-search-results" class="guide-search-results" role="listbox" aria-label="Search results" hidden></ul>
+</form>
 <nav class="guide-nav-desktop" aria-label="User guide">
 <p class="guide-nav-home">
 <a href="index.html">User guide home</a>
@@ -214,5 +220,6 @@
 </p>
 </div>
 </footer>
+<script src="search.js" defer></script>
 </body>
 </html>
