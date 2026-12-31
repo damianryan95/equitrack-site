@@ -10,6 +10,9 @@ form input:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
 #rules li.ok{color:#2f6b2f}
 .error{color:#a3261b;font-weight:700;margin:.5rem 0}
 .error:empty{display:none}
-#save{width:100%;min-height:3.25rem;font:inherit;font-weight:700;color:var(--cream);background:var(--brown);border:0;border-radius:.6rem;cursor:pointer}
+#save,.big{width:100%;min-height:3.25rem;font:inherit;font-weight:700;color:var(--cream);background:var(--brown);border:0;border-radius:.6rem;cursor:pointer}
+
+.big{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.plain{width:100%;min-height:3rem;margin-top:.5rem;font:inherit;font-weight:700;color:var(--link);background:none;border:0;cursor:pointer}
 #save:disabled{opacity:.6;cursor:default}
 h1:focus{outline:none}

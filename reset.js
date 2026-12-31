@@ -3,6 +3,7 @@
 // app's own browser cannot use it up. Nothing is stored. The key below is the app's public one.
 (function () {
   'use strict'
+  var APP = 'app.equitrack.android://auth/reset-password'
   var URL_ = 'https://tmiyqqvyndngoejmsehq.supabase.co', KEY = 'sb_publishable_AFm2ji9mlU_IfTa5ETgPBg_cKSToP2e'
   // The same rules as the app and the server (src/utils/passwordRules.ts).
   var RULES = [
@@ -16,20 +17,44 @@
   var token = null, session = null, busy = false, unsure = null, email = null
 
   function show(id) {
-    ['form', 'done', 'bad'].forEach(function (x) { $(x).hidden = x !== id })
+    ['open', 'form', 'done', 'bad'].forEach(function (x) { $(x).hidden = x !== id })
   }
   function start() {
     var m = /^#token_hash=([A-Za-z0-9_-]{20,200})$/.exec(location.hash)
     token = m && m[1]
     session = unsure = null
     // Not inside another site's page, where someone could lay their own buttons over it.
-    show(token && window.top === window.self ? 'form' : 'bad')
+    if (!token || window.top !== window.self) return show('bad')
+    // Normally a phone opens EquiTrack itself and this page is never seen. Some mail apps open the page instead.
+    // An iPad calls itself a Mac, but has a touch screen. Only a request made in the app ("pkce_") can go back to it.
+    var phone = /Android|iPhone|iPad/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+    show(phone && /^pkce_/.test(token) ? 'open' : 'form')
   }
   function send(method, path, body, access) {
     var headers = { apikey: KEY, 'Content-Type': 'application/json' }
     if (access) headers.Authorization = 'Bearer ' + access
     return fetch(URL_ + '/auth/v1/' + path, { method: method, headers: headers, body: body && JSON.stringify(body), referrerPolicy: 'no-referrer' })
       .then(function (r) { return r.json().catch(function () { return {} }).then(function (b) { return { ok: r.ok, status: r.status, body: b } }) })
+  }
+  // The app gets a code that only the phone that asked can use, never the token: another app could claim our address.
+  function openApp(e) {
+    if ($('go').getAttribute('href') !== '#') return // a second tap: the link itself opens the app
+    e.preventDefault()
+    if (busy) return
+    busy = true
+    $('open-error').textContent = ''
+    fetch(URL_ + '/auth/v1/verify?type=recovery&token=' + token + '&redirect_to=' + encodeURIComponent(location.origin + '/reset'), { referrerPolicy: 'no-referrer' }).then(function (r) {
+      var code = r.redirected && new URL(r.url).searchParams.get('code')
+      if (!code) { if (r.status === 429 || r.status >= 500) throw new Error('busy'); return finish('bad') }
+      token = null
+      history.replaceState(null, '', location.pathname)
+      $('go').href = APP + '?code=' + encodeURIComponent(code)
+      $('here').hidden = true
+      $('how').textContent = "If EquiTrack didn't open, tap the button again. If it still doesn't, ask for a new email and choose the password on this page."
+      location.href = $('go').href
+    }).catch(function () {
+      $('open-error').textContent = "Couldn't reach EquiTrack. Check your internet connection and try again."
+    }).then(function () { busy = false })
   }
   function finish(id) {
     $('pw').value = $('again').value = ''
@@ -70,6 +95,8 @@
   $('pw').addEventListener('input', function () {
     RULES.forEach(function (r, i) { $('rules').children[i].className = r[1]($('pw').value) ? 'ok' : '' })
   })
+  $('go').addEventListener('click', openApp)
+  $('here').addEventListener('click', function () { if (!busy) { show('form'); $('pw').focus() } })
   $('show').addEventListener('change', function () { $('pw').type = $('again').type = this.checked ? 'text' : 'password' })
   $('form').addEventListener('submit', function (e) {
     e.preventDefault()

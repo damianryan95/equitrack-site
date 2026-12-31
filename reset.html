@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://tmiyqqvyndngoejmsehq.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://tmiyqqvyndngoejmsehq.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Reset your EquiTrack password</title>
@@ -17,6 +17,12 @@
 <main id="main" class="wrap">
 <h1 id="title" tabindex="-1">Reset your password</h1>
 <noscript><p>This page needs JavaScript. Open the link in another browser.</p></noscript>
+<div id="open" class="card" hidden>
+<p id="how">Choose your new password in EquiTrack, on the phone or tablet where you asked for this email.</p>
+<a id="go" class="big" href="#">Open EquiTrack</a>
+<p id="open-error" role="alert" class="error"></p>
+<button id="here" type="button" class="plain">Choose it on this page instead</button>
+</div>
 <form id="form" class="card" hidden>
 <p>Choose a new password for EquiTrack.</p>
 <label for="pw">New password</label>
