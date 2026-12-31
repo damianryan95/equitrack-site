@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://tmiyqqvyndngoejmsehq.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Confirm your email for EquiTrack</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reset.css">
+<script src="link.js" defer></script>
+<script src="confirm.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="index.html">EquiTrack</a></div></header>
+<main id="main" class="wrap">
+<h1 id="title" tabindex="-1">Confirm your email</h1>
+<noscript><p>This page needs JavaScript. Open the link in another browser.</p></noscript>
+<form id="form" class="card" hidden>
+<p>Tap the button to confirm your email address for EquiTrack.</p>
+<p id="error" role="alert" class="error"></p>
+<button id="save" type="submit">Confirm my email</button>
+</form>
+<div id="done" class="card" hidden>
+<p><strong>Your email is confirmed<span id="who"></span>.</strong></p>
+<p>Open EquiTrack on your phone or tablet and sign in with your password.</p>
+<a id="go" class="big" href="#" hidden>Open EquiTrack</a>
+</div>
+<div id="bad" class="card" hidden>
+<p>This link has expired or was already used.</p>
+<p>Open EquiTrack and try signing in. If you can't, create your account again and we'll send a new link.</p>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><p>EquiTrack · United Kingdom · <a href="mailto:equitrackadmin@gmail.com">equitrackadmin@gmail.com</a></p></div></footer>
+</body>
+</html>

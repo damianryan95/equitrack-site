@@ -1,0 +1,34 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "3KZ2388WE2.app.equitrack.android"
+        ],
+        "components": [
+          {
+            "/": "/reset",
+            "comment": "Password reset emails"
+          },
+          {
+            "/": "/reset/"
+          },
+          {
+            "/": "/confirm",
+            "comment": "Confirm your email"
+          },
+          {
+            "/": "/confirm/"
+          },
+          {
+            "/": "/invite",
+            "comment": "Invite emails"
+          },
+          {
+            "/": "/invite/"
+          }
+        ]
+      }
+    ]
+  }
+}
