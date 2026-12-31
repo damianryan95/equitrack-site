@@ -13,7 +13,7 @@
     ['A symbol, such as ! ? # or %', function (p) { return /[!@#$%^&*()_+\-=[\]{};'\\:"|<>?,./`~]/.test(p) }],
   ]
   var $ = function (id) { return document.getElementById(id) }
-  var token = null, session = null, busy = false
+  var token = null, session = null, busy = false, unsure = null, email = null
 
   function show(id) {
     ['form', 'done', 'bad'].forEach(function (x) { $(x).hidden = x !== id })
@@ -21,7 +21,7 @@
   function start() {
     var m = /^#token_hash=([A-Za-z0-9_-]{20,200})$/.exec(location.hash)
     token = m && m[1]
-    session = null
+    session = unsure = null
     // Not inside another site's page, where someone could lay their own buttons over it.
     show(token && window.top === window.self ? 'form' : 'bad')
   }
@@ -33,7 +33,7 @@
   }
   function finish(id) {
     $('pw').value = $('again').value = ''
-    token = session = null
+    token = session = unsure = null
     history.replaceState(null, '', location.pathname)
     show(id)
     $('title').focus()
@@ -41,16 +41,18 @@
   function save(password) {
     // Once the token is accepted, keep the session, so a refused password can be corrected and sent again.
     var opened = session ? Promise.resolve(true) : send('POST', 'verify', { type: 'recovery', token_hash: token }).then(function (r) {
-      if (r.ok && r.body.access_token) { session = r.body.access_token; return true }
+      if (r.ok && r.body.access_token) { session = r.body.access_token; email = r.body.user && r.body.user.email; return true }
       if (r.status === 429 || r.status >= 500) throw new Error('busy')
       finish('bad')
       return false
     })
     return opened.then(function (ok) {
       if (!ok) return
-      return send('PUT', 'user', { password: password }, session).then(function (r) {
-        if (r.ok) {
+      // The save can arrive and its answer get lost. Trying the same password again is then refused as the current one.
+      return send('PUT', 'user', { password: password }, session).catch(function (e) { unsure = password; throw e }).then(function (r) {
+        if (r.ok || (r.body.error_code === 'same_password' && unsure === password)) {
           var access = session
+          $('who').textContent = r.body.email || email ? ' for ' + (r.body.email || email) : ''
           finish('done')
           // This page's own sign-in is no longer needed. It ends by itself if this fails.
           return send('POST', 'logout?scope=local', null, access).catch(function () {})
