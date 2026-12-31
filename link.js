@@ -24,7 +24,8 @@ window.EmailLink = function (type, page, app) {
     return fetch(URL_ + '/auth/v1/' + path, { method: method, headers: headers, body: body && JSON.stringify(body), referrerPolicy: 'no-referrer' })
       .then(function (r) { return r.json().catch(function () { return {} }).then(function (b) { return { ok: r.ok, status: r.status, body: b } }) })
   }
-  // The app gets a code that only the phone that asked can use, never the token: another app could claim our address.
+  // The app gets a code that only the app that asked for the email can use, never the token: another app could claim
+  // our address. Android is told which app to open; iPhone has no such way.
   function openApp(e) {
     if ($('go').getAttribute('href') !== '#') return // a second tap: the link itself opens the app
     e.preventDefault()
@@ -36,12 +37,13 @@ window.EmailLink = function (type, page, app) {
       if (!code) { if (r.status === 429 || r.status >= 500) throw new Error('busy'); return finish('bad') }
       me.token = null
       history.replaceState(null, '', location.pathname)
-      $('go').href = app + '?code=' + encodeURIComponent(code)
+      var to = app + '?code=' + encodeURIComponent(code)
+      $('go').href = /Android/i.test(navigator.userAgent) ? 'intent' + to.slice(to.indexOf(':')) + '#Intent;scheme=app.equitrack.android;package=app.equitrack.android;end' : to
       $('here').hidden = true
       $('how').textContent = $('how').getAttribute('data-after')
       location.href = $('go').href
     }).catch(function () {
-      $('open-error').textContent = "Couldn't reach EquiTrack. Check your internet connection and try again."
+      $('open-error').textContent = "Couldn't reach EquiTrack. Check your internet connection and try again, or ask for a new email."
     }).then(function () { me.busy = false })
   }
 
