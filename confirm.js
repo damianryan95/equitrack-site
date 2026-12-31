@@ -1,8 +1,10 @@
-// The confirm your email page (EquiTrack T128). See link.js.
+// The confirm your email page (EquiTrack T128). It only confirms: nobody is signed in by the link. See link.js.
 (function () {
   'use strict'
-  var link = window.EmailLink('signup', '/confirm', 'app.equitrack.android://auth/')
+  var link = window.EmailLink('signup', '/confirm')
   var $ = link.$
+  $('go').href = link.appLink('app.equitrack.android://auth/login')
+  $('go').hidden = !link.phone
   $('form').addEventListener('submit', function (e) {
     e.preventDefault()
     if (link.busy) return

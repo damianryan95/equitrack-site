@@ -18,12 +18,6 @@
 <main id="main" class="wrap">
 <h1 id="title" tabindex="-1">Confirm your email</h1>
 <noscript><p>This page needs JavaScript. Open the link in another browser.</p></noscript>
-<div id="open" class="card" hidden>
-<p id="how" data-after="Your email is confirmed. If EquiTrack didn't open, tap the button again, or open the app and sign in.">Finish setting up your account in EquiTrack, on the phone or tablet where you signed up.</p>
-<a id="go" class="big" href="#">Open EquiTrack</a>
-<p id="open-error" role="alert" class="error"></p>
-<button id="here" type="button" class="plain">Confirm on this page instead</button>
-</div>
 <form id="form" class="card" hidden>
 <p>Tap the button to confirm your email address for EquiTrack.</p>
 <p id="error" role="alert" class="error"></p>
@@ -31,7 +25,8 @@
 </form>
 <div id="done" class="card" hidden>
 <p><strong>Your email is confirmed<span id="who"></span>.</strong></p>
-<p>Open EquiTrack on your phone or tablet and sign in. You can close this page.</p>
+<p>Open EquiTrack on your phone or tablet and sign in with your password.</p>
+<a id="go" class="big" href="#" hidden>Open EquiTrack</a>
 </div>
 <div id="bad" class="card" hidden>
 <p>This link has expired or was already used.</p>
