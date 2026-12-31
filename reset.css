@@ -1,0 +1,15 @@
+[hidden]{display:none!important}
+form label{display:block;font-weight:700;margin:1rem 0 .3rem}
+form label.show{display:flex;align-items:center;gap:.6rem;min-height:3rem;font-weight:400}
+form input[type=password],form input[type=text]{width:100%;min-height:3rem;padding:.6rem .8rem;font:inherit;color:var(--ink);background:#fff;border:1px solid #806a5a;border-radius:.6rem}
+form input[type=checkbox]{width:1.4rem;height:1.4rem}
+form input:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+#rules{list-style:none;padding:0;margin:.5rem 0;font-size:.95rem}
+#rules li::before{content:"○ ";font-weight:700}
+#rules li.ok::before{content:"✓ "}
+#rules li.ok{color:#2f6b2f}
+.error{color:#a3261b;font-weight:700;margin:.5rem 0}
+.error:empty{display:none}
+#save{width:100%;min-height:3.25rem;font:inherit;font-weight:700;color:var(--cream);background:var(--brown);border:0;border-radius:.6rem;cursor:pointer}
+#save:disabled{opacity:.6;cursor:default}
+h1:focus{outline:none}

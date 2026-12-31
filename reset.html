@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://tmiyqqvyndngoejmsehq.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Reset your EquiTrack password</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reset.css">
+<script src="reset.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="index.html">EquiTrack</a></div></header>
+<main id="main" class="wrap">
+<h1 id="title" tabindex="-1">Reset your password</h1>
+<noscript><p>This page needs JavaScript. Open the link in another browser.</p></noscript>
+<form id="form" class="card" hidden>
+<p>Choose a new password for EquiTrack.</p>
+<label for="pw">New password</label>
+<input id="pw" type="password" autocomplete="new-password" required aria-describedby="rules">
+<ul id="rules"></ul>
+<label for="again">New password again</label>
+<input id="again" type="password" autocomplete="new-password" required>
+<label class="show"><input id="show" type="checkbox"> Show password</label>
+<p id="error" role="alert" class="error"></p>
+<button id="save" type="submit">Save password</button>
+</form>
+<div id="done" class="card" hidden>
+<p><strong>Your password is changed.</strong></p>
+<p>Open EquiTrack on your phone or tablet and sign in with your new password. You can close this page.</p>
+</div>
+<div id="bad" class="card" hidden>
+<p>This link has expired or was already used.</p>
+<p>Open EquiTrack, tap <strong>Forgot?</strong> on the sign-in screen and ask for a new one. Only the newest email works.</p>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><p>EquiTrack · United Kingdom · <a href="mailto:equitrackadmin@gmail.com">equitrackadmin@gmail.com</a></p></div></footer>
+</body>
+</html>
