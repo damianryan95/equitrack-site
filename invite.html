@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://tmiyqqvyndngoejmsehq.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>You're invited to EquiTrack</title>
 <meta name="description" content="Open your EquiTrack invite in the app, or join closed testing on Google Play.">
 <link rel="stylesheet" href="style.css">
-<style>
-.btn{display:inline-block;background:var(--brown);color:var(--cream);text-decoration:none;font-weight:700;padding:.8rem 1.4rem;border-radius:.6rem;margin:.4rem .6rem .4rem 0;min-height:3rem}
-.btn.secondary{background:#fff;color:var(--brown);border:2px solid var(--brown)}
-</style>
+<link rel="stylesheet" href="reset.css">
+<script src="link.js" defer></script>
+<script src="reset.js" defer></script>
+<script src="invite.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,46 +21,43 @@
 <nav aria-label="Main"><a href="guide/">User guide</a> <a href="privacy.html">Privacy policy</a> <a href="delete-account.html">Delete account</a></nav>
 </div></header>
 <main id="main" class="wrap">
-<h1>You're invited to EquiTrack</h1>
-<p id="status" role="status">Opening EquiTrack…</p>
+<h1 id="title" tabindex="-1">You're invited to EquiTrack</h1>
+<noscript><p>To use an invite link from an email, turn on JavaScript or open the link in another browser.</p></noscript>
+<div id="info">
+<p id="status" role="status">Open your invite in the EquiTrack app. You'll find it under Notifications.</p>
 <p>
-<a class="btn" id="open-app" href="#">Open in EquiTrack</a>
+<a class="btn" id="open-app" href="#" hidden>Open in EquiTrack</a>
 <a class="btn secondary" id="play" href="https://play.google.com/apps/testing/app.equitrack.android" rel="noopener">Join closed testing on Google Play</a>
 </p>
 <div class="card">
-<p>If EquiTrack doesn't open, join the closed test on Google Play, install the app, then open this invite link again.</p>
+<p>If EquiTrack doesn't open on your Android phone, join the closed test on Google Play, install the app, then open this invite link again.</p>
 <p>EquiTrack is in closed testing, so Google Play only lets invited testers opt in and install it. After you opt in, install EquiTrack from <a href="https://play.google.com/store/apps/details?id=app.equitrack.android" rel="noopener">Google Play</a>.</p>
+<p>EquiTrack is coming to the App Store for iPhone and iPad soon.</p>
+</div>
+</div>
+<form id="form" class="card" data-type="invite" hidden>
+<p>Choose a password for your new EquiTrack account.</p>
+<label for="pw">Password</label>
+<input id="pw" type="password" autocomplete="new-password" required aria-describedby="rules">
+<ul id="rules"></ul>
+<label for="again">Password again</label>
+<input id="again" type="password" autocomplete="new-password" required>
+<label class="show"><input id="show" type="checkbox"> Show password</label>
+<p id="error" role="alert" class="error"></p>
+<button id="save" type="submit">Save password</button>
+</form>
+<div id="done" class="card" hidden>
+<p><strong>Your password is saved<span id="who"></span>.</strong></p>
+<p>Open EquiTrack on your phone or tablet and sign in with that email address and your new password. Your invite is waiting there.</p>
+<a id="signin" class="big" href="#" hidden>Open EquiTrack</a>
+<p>Don't have the app yet? On Android, <a href="https://play.google.com/apps/testing/app.equitrack.android" rel="noopener">join closed testing on Google Play</a> and install it. It's coming to the App Store for iPhone and iPad soon.</p>
+</div>
+<div id="bad" class="card" hidden>
+<p>This invite link has expired or was already used.</p>
+<p>If you've already chosen a password, open EquiTrack and sign in. If not, tap <strong>Forgot?</strong> on the sign-in screen and enter the email address the invite was sent to. We'll email you a new link, and your invite will be waiting for you.</p>
 </div>
 <p>Questions? Email <a href="mailto:equitrackadmin@gmail.com">equitrackadmin@gmail.com</a>.</p>
 </main>
 <footer class="site-footer"><div class="wrap"><p>EquiTrack · United Kingdom · <a href="mailto:equitrackadmin@gmail.com">equitrackadmin@gmail.com</a></p></div></footer>
-<script>
-(function () {
-  // The query string is passed on unchanged and never sent anywhere else.
-  var qs = window.location.search || "";
-  var here = window.location.origin + window.location.pathname + qs;
-  // Opens the app if it handles https://myequitrack.app/invite; otherwise Chrome loads the
-  // fallback, which is this page marked #tried so it does not try again (no reload loop).
-  var intent = "intent://myequitrack.app/invite" + qs +
-    "#Intent;scheme=https;package=app.equitrack.android;" +
-    "S.browser_fallback_url=" + encodeURIComponent(here + "#tried") + ";end";
-  var open = document.getElementById("open-app");
-  open.href = intent;
-  var status = document.getElementById("status");
-  var isAndroid = /Android/i.test(navigator.userAgent);
-  var tried = window.location.hash === "#tried";
-  try { tried = tried || sessionStorage.getItem("et-invite-tried") === qs; } catch (e) {}
-  if (!isAndroid) {
-    status.textContent = "EquiTrack is an Android app. Open this link on your Android phone.";
-    open.style.display = "none";
-  } else if (tried) {
-    status.textContent = "If EquiTrack didn't open, use the buttons below.";
-  } else {
-    try { sessionStorage.setItem("et-invite-tried", qs); } catch (e) {}
-    setTimeout(function () { window.location.href = intent; }, 300);
-    setTimeout(function () { status.textContent = "If EquiTrack didn't open, use the buttons below."; }, 2500);
-  }
-})();
-</script>
 </body>
 </html>

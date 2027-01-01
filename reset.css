@@ -16,3 +16,5 @@ form input:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
 .plain{width:100%;min-height:3rem;margin-top:.5rem;font:inherit;font-weight:700;color:var(--link);background:none;border:0;cursor:pointer}
 #save:disabled{opacity:.6;cursor:default}
 h1:focus{outline:none}
+.btn{display:inline-block;background:var(--brown);color:var(--cream);text-decoration:none;font-weight:700;padding:.8rem 1.4rem;border-radius:.6rem;margin:.4rem .6rem .4rem 0;min-height:3rem}
+.btn.secondary{background:#fff;color:var(--brown);border:2px solid var(--brown)}

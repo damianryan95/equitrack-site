@@ -1,4 +1,4 @@
-// Shared by the pages our emails link to: reset.html and confirm.html (EquiTrack T128). Normally a phone opens EquiTrack
+// Shared by the pages our emails link to: reset.html, confirm.html and invite.html (EquiTrack T128, T129). Normally a phone opens EquiTrack
 // itself and these pages are never seen; some mail apps open the page instead, and it hands over to the app.
 // The one-time token comes after the "#", which browsers never send to this website. Opening a page does not use it
 // up. Nothing is stored. The key below is the app's public one.
@@ -7,11 +7,11 @@ window.EmailLink = function (type, page, app) {
   'use strict'
   var URL_ = 'https://tmiyqqvyndngoejmsehq.supabase.co', KEY = 'sb_publishable_AFm2ji9mlU_IfTa5ETgPBg_cKSToP2e'
   var $ = function (id) { return document.getElementById(id) }
-  var m = /^#token_hash=([A-Za-z0-9_-]{20,200})$/.exec(location.hash)
+  var m = /^#token_hash=([A-Za-z0-9_-]{20,200})(?:&type=invite)?$/.exec(location.hash)
   var me = { $: $, appLink: appLink, token: m && m[1], busy: false, send: send, show: show, finish: finish }
 
   function show(id) {
-    ['open', 'form', 'done', 'bad'].forEach(function (x) { if ($(x)) $(x).hidden = x !== id })
+    ['info', 'open', 'form', 'done', 'bad'].forEach(function (x) { if ($(x)) $(x).hidden = x !== id })
   }
   function finish(id) {
     me.token = null
