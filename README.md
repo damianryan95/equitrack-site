@@ -7,7 +7,7 @@ Static product homepage, user guide, privacy policy and account deletion pages f
 - `privacy.html`: privacy policy
 - `privacy-child.html`: short version for younger users
 - `delete-account.html`: account deletion request page (Google Play)
-- `invite.html`: Android invite landing page
+- `invite.html`, `invite.js`: invite landing page; with a link from an invite email it is the first password form (`reset.js`)
 - `assets/`: app icon and Play Store screenshots
 - `style.css`: styles
 - `site.js`: copy-email helper on the homepage

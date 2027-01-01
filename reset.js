@@ -1,7 +1,10 @@
-// The password reset page (EquiTrack T128). The token is used only when a new password is saved. See link.js.
+// The password form of reset.html (EquiTrack T128) and invite.html (T129). The token is used only when a password is
+// saved. See link.js. An invited person chooses a first password here, then signs in in the app.
 (function () {
   'use strict'
-  var link = window.EmailLink('recovery', '/reset', 'app.equitrack.android://auth/reset-password')
+  var invite = document.getElementById('form').getAttribute('data-type') === 'invite'
+  if (invite && !/^#token_hash=/.test(location.hash)) return // the page without an invite link: see invite.js
+  var link = invite ? window.EmailLink('invite', '/invite') : window.EmailLink('recovery', '/reset', 'app.equitrack.android://auth/reset-password')
   var $ = link.$, send = link.send
   // The same rules as the app and the server (src/utils/passwordRules.ts).
   var RULES = [
@@ -20,7 +23,7 @@
   }
   function save(password) {
     // Once the token is accepted, keep the session, so a refused password can be corrected and sent again.
-    var opened = session ? Promise.resolve(true) : send('POST', 'verify', { type: 'recovery', token_hash: link.token }).then(function (r) {
+    var opened = session ? Promise.resolve(true) : send('POST', 'verify', { type: invite ? 'invite' : 'recovery', token_hash: link.token }).then(function (r) {
       if (r.ok && r.body.access_token) { session = r.body.access_token; email = r.body.user && r.body.user.email; return true }
       if (r.status === 429 || r.status >= 500) throw new Error('busy')
       finish('bad')
@@ -46,6 +49,10 @@
     })
   }
 
+  if (invite) {
+    $('signin').href = link.appLink('app.equitrack.android://auth/login')
+    $('signin').hidden = !link.phone
+  }
   RULES.forEach(function (r) { var li = document.createElement('li'); li.textContent = r[0]; $('rules').appendChild(li) })
   $('pw').addEventListener('input', function () {
     RULES.forEach(function (r, i) { $('rules').children[i].className = r[1]($('pw').value) ? 'ok' : '' })
